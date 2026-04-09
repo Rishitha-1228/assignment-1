@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory Search</title>
+</head>
+<body>
+
+<h2>Inventory Search</h2>
+
+<input id="search" placeholder="Search product" />
+
+<select id="category">
+  <option value="">All</option>
+  <option value="Fruit">Fruit</option>
+  <option value="Dairy">Dairy</option>
+  <option value="Grain">Grain</option>
+</select>
+
+<input id="minPrice" placeholder="Min Price" />
+<input id="maxPrice" placeholder="Max Price" />
+
+<button onclick="search()">Search</button>
+
+<div id="results"></div>
+
+<script>
+async function search() {
+  let q = document.getElementById("search").value || "";
+  let category = document.getElementById("category").value || "";
+  let minPrice = document.getElementById("minPrice").value || "";
+  let maxPrice = document.getElementById("maxPrice").value || "";
+
+  let url = `http://localhost:3000/search?q=${q}&category=${category}&minPrice=${minPrice}&maxPrice=${maxPrice}`;
+
+  let res = await fetch(url);
+  let data = await res.json();
+
+  let resultsDiv = document.getElementById("results");
+
+  if (!data || data.length === 0) {
+    resultsDiv.innerHTML = "<p>No results found</p>";
+    return;
+  }
+
+  resultsDiv.innerHTML = data.map(item =>
+    `<p>${item.name} - ₹${item.price}</p>`
+  ).join("");
+}
+</script>
+
+</body>
+</html>
